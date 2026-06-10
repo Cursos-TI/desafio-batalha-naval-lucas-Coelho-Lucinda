@@ -4,10 +4,11 @@
 // Este código inicial serve como base para o desenvolvimento do sistema de Batalha Naval.
 // Siga os comentários para implementar cada parte do desafio.
 
-#define TAM 10
-#define NAVIO 3
+#define LINHAS 3
+#define COLUNAS 5
 
-int main() {
+int main()
+{
     // Nível Novato - Posicionamento dos Navios
     // Sugestão: Declare uma matriz bidimensional para representar o tabuleiro (Ex: int tabuleiro[5][5];).
     // Sugestão: Posicione dois navios no tabuleiro, um verticalmente e outro horizontalmente.
@@ -28,7 +29,7 @@ int main() {
     // 0 0 1 0 0
     // 0 1 1 1 0
     // 1 1 1 1 1
-    
+
     // Exemplo para habilidade em octaedro:
     // 0 0 1 0 0
     // 0 1 1 1 0
@@ -39,43 +40,103 @@ int main() {
     // 1 1 1 1 1
     // 0 0 1 0 0
 
-    int tabuleiro[TAM][TAM];
+    int cone[LINHAS][COLUNAS];
+    int cruz[LINHAS][COLUNAS];
+    int octaedro[LINHAS][COLUNAS];
+
     int i, j;
 
-    /* Inicializa o tabuleiro com água */
-    for(i = 0; i < TAM; i++) {
-        for(j = 0; j < TAM; j++) {
-            tabuleiro[i][j] = 0;
+    /* Inicializa todas as matrizes com 0 */
+    for (i = 0; i < LINHAS; i++)
+    {
+        for (j = 0; j < COLUNAS; j++)
+        {
+            cone[i][j] = 0;
+            cruz[i][j] = 0;
+            octaedro[i][j] = 0;
         }
     }
 
-    /* Navio Horizontal */
-    for(i = 0; i < 3; i++) {
-        tabuleiro[1][i + 1] = NAVIO;
+    /* Habilidade Cone */
+    for (i = 0; i < LINHAS; i++)
+    {
+
+        int inicio = 2 - i;
+        int fim = 2 + i;
+
+        for (j = inicio; j <= fim; j++)
+        {
+            cone[i][j] = 1;
+        }
     }
 
-    /* Navio Vertical */
-    for(i = 0; i < 3; i++) {
-        tabuleiro[i + 4][5] = NAVIO;
+    /* Habilidade Cruz */
+    for (i = 0; i < LINHAS; i++)
+    {
+        for (j = 0; j < COLUNAS; j++)
+        {
+
+            if (i == 1 || j == 2)
+            {
+                cruz[i][j] = 1;
+            }
+        }
     }
 
-    /* Navio Diagonal Principal (\) */
-    for(i = 0; i < 3; i++) {
-        tabuleiro[i + 6][i + 1] = NAVIO;
+    /* Habilidade Octaedro */
+    for (i = 0; i < LINHAS; i++)
+    {
+        for (j = 0; j < COLUNAS; j++)
+        {
+
+            if ((i == 0 && j == 2) ||
+                (i == 1 && (j >= 1 && j <= 3)) ||
+                (i == 2 && j == 2))
+            {
+
+                octaedro[i][j] = 1;
+            }
+        }
     }
 
-    /* Navio Diagonal Secundária (/) */
-    for(i = 0; i < 3; i++) {
-        tabuleiro[i + 2][8 - i] = NAVIO;
+    printf("=== HABILIDADE CONE ===\n\n");
+
+    for (i = 0; i < LINHAS; i++)
+    {
+
+        for (j = 0; j < COLUNAS; j++)
+        {
+            printf("%d ", cone[i][j]);
+        }
+
+        printf("\n");
     }
 
-    /* Exibe o tabuleiro */
-    printf("=== TABULEIRO BATALHA NAVAL ===\n\n");
+    printf("\n");
 
-    for(i = 0; i < TAM; i++) {
+    printf("=== HABILIDADE CRUZ ===\n\n");
 
-        for(j = 0; j < TAM; j++) {
-            printf("%d ", tabuleiro[i][j]);
+    for (i = 0; i < LINHAS; i++)
+    {
+
+        for (j = 0; j < COLUNAS; j++)
+        {
+            printf("%d ", cruz[i][j]);
+        }
+
+        printf("\n");
+    }
+
+    printf("\n");
+
+    printf("=== HABILIDADE OCTAEDRO ===\n\n");
+
+    for (i = 0; i < LINHAS; i++)
+    {
+
+        for (j = 0; j < COLUNAS; j++)
+        {
+            printf("%d ", octaedro[i][j]);
         }
 
         printf("\n");
